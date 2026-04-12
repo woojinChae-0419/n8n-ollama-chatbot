@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  ollama:
+    image: ollama/ollama
+    container_name: ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - n8n_network
+
+volumes:
+  ollama_data:
+
+networks:
+  n8n_network:
+    external: true
+    name: n8n-mysql-grafana_default
